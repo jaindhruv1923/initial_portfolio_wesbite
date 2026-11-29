@@ -1,5 +1,13 @@
 [
   {
+    "timestamp": "2026-11-29T13:38:42Z",
+    "date": "2026-11-29",
+    "assets_verified": "6/6",
+    "live_http_status": 200,
+    "live_latency_ms": 145.46,
+    "digest": "3a61149b47dd8da2"
+  },
+  {
     "timestamp": "2026-11-28T13:23:00Z",
     "date": "2026-11-28",
     "assets_verified": "6/6",
