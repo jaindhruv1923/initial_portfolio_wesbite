@@ -95,10 +95,9 @@ final_work/
 
 ## 💼 Professional Experience & Credentials
 
-- **Udaghosh Social Welfare Society** (*Data Analyst Intern*, Remote, July 2026 – Oct 2026):
-  - Authored complex SQL pipelines (multi-table JOINs, CTEs, Window Functions) consolidating organizational records.
-  - Designed interactive Power BI executive dashboards tracking operational KPIs, performance benchmarks, and seasonal volunteer trends.
-  - Built automated Excel reporting models with dynamic lookups and Pivot Tables, cutting report turnaround time.
+- **Udaghosh Social Welfare Society** (*Research and Strategy Intern*, Remote, July 2026 – Oct 2026):
+  - Researched universities, scholarships and funding to find study-abroad options for underprivileged students.
+  - Compared opportunities and turned findings into strategy reports and recommendations.
 - **10 Industry Certifications**:
   - Microsoft Power BI Data Modeling & DAX Foundations
   - Microsoft Power BI ETL & Power Query Transformations

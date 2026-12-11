@@ -18,7 +18,7 @@
 He specializes in **Audit-Grade Retail BI Pipelines**, **Recruitment Intelligence ML**, and **Security-Governed Agentic AI Systems**. Dhruv is actively seeking full-time **Data Analyst, BI Analyst, and Analytics Engineering** roles.
 
 - 🎓 **Education**: B.Tech CSE (AI & Data Science), BML Munjal University (2023–2027, Final Year).
-- 💼 **Internship**: Data Analyst Intern at **Udaghosh Social Welfare Society**.
+- 💼 **Internship**: Research and Strategy Intern at **Udaghosh Social Welfare Society**.
 - 🚀 **Flagship Systems**: Profitara (₹66.95L Retail BI), Naukri Saaf (2,851 Ghost Jobs ML), KAVACH (1.00 PII F1 Sentinel), Archon Copilot (78 LLM Eval Pairs).
 - 📜 **Certifications**: 10 verified industry credentials (5 Power BI/Excel, 1 CertNexus IoT Security, 4 Canva/Figma).
 - 📍 **Location**: Gurugram / Delhi NCR, India (Open to On-site, Hybrid & Remote).`
@@ -38,14 +38,13 @@ He specializes in **Audit-Grade Retail BI Pipelines**, **Recruitment Intelligenc
 - Data Structures & Algorithms (Python, C++)`
     },
     {
-      kw: ["internship", "experience", "work experience", "udaghosh", "data analyst intern"],
+      kw: ["internship", "experience", "work experience", "udaghosh", "research", "strategy"],
       title: "Professional Work Experience",
-      ans: `Dhruv has completed a professional data analytics internship:
+      ans: `Dhruv has completed a research and strategy internship:
 
-1. **Data Analyst Intern · Udaghosh Social Welfare Society** *(July 2026 – Oct 2026)*
-   - Authored complex SQL queries (Window Functions, recursive CTEs, multi-table aggregations) to audit operational databases.
-   - Built interactive Microsoft Power BI executive dashboards tracking donor retention, fund disbursement velocity, and campaign ROI.
-   - Automated weekly operational MIS reports in Excel, reducing manual turnaround time by 65%.`
+1. **Research and Strategy Intern · Udaghosh Social Welfare Society** *(July 2026 – Oct 2026)*
+   - Researched universities, scholarships and funding to find study-abroad options for underprivileged students.
+   - Compared opportunities and turned findings into strategy reports and recommendations.`
     },
     {
       kw: ["skills", "tech stack", "tools", "technologies", "languages", "programming", "python", "sql", "power bi", "dax", "excel"],
@@ -117,12 +116,11 @@ He specializes in **Audit-Grade Retail BI Pipelines**, **Recruitment Intelligenc
     {
       kw: ["sql lab", "duckdb", "workbench", "query", "queries", "olap"],
       title: "Interactive DuckDB SQL Workbench",
-      ans: `The **Interactive SQL Lab** on this site runs a real in-browser DuckDB OLAP engine. You can execute 5 pre-loaded audit queries:
+      ans: `The **Interactive SQL Lab** on this site runs a real in-browser DuckDB OLAP engine. You can execute 4 pre-loaded audit queries:
 1. **Profitara**: CLV & Churn backtesting by customer cohort.
 2. **Naukri Saaf**: Ghost job distribution and salary transparency by portal.
 3. **KAVACH**: Audit trail of PII and security vulnerability scans.
-4. **Archon Copilot**: Retrieval latency and correctness across 78 test pairs.
-5. **Udaghosh**: Operational NGO fund disbursement and donor KPIs.`
+4. **Archon Copilot**: Retrieval latency and correctness across 78 test pairs.`
     },
     {
       kw: ["download", "deliverables", "pbix", "power bi file", "dataset", "csv", "brd", "documentation"],
@@ -408,7 +406,7 @@ Rather than computing one single attention function, queries, keys, and values a
 Dhruv Jain Profile:
 - Final-year B.Tech CSE (AI & Data Science) at BML Munjal University, Gurugram (Hero Group, 2023–2027).
 - Flagship projects: Profitara (Retail BI, ₹66.95L revenue, 10,000 txns, 4,918 orders, R2=0.930 CLV, AUC=0.91 churn, 52 Apriori rules, Power BI .pbix), Naukri Saaf (2,851 scraped jobs, Snorkel kappa=0.589, 5-Fold GroupKFold, LightGBM 0.920 ROC-AUC, TreeSHAP, Chrome Extension), KAVACH (1.00 PII F1, 164 Pytest passing tests), Archon Copilot (78 LLM pairs, Gemma 3 4B 71.15% correctness, CodeLlama 7B 100% pass).
-- Internship: Udaghosh (Data Analyst).
+- Internship: Udaghosh (Research and Strategy).
 - Contact: jaindhruv1923@gmail.com, +91 99118 50506, Gurugram/Delhi NCR.
 - Resume: DhruvJain_Resume.pdf.
 

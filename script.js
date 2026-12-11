@@ -286,20 +286,6 @@ const SQL_DATA = {
       ["<code>SCAN-005</code>", "AST Dependency Graph", "Acyclic Call-Graph Blast Radius", "0.74", "0.70", "<span class='status-pill info'>0.72 F1</span>", "<span class='status-pill success'>PASS / AUDITED</span>"]
     ]
   },
-  udaghosh: {
-    comment: "-- Udaghosh Operations: Social welfare program KPIs and volunteer allocation variance",
-    query: `<span class="sql-keyword">SELECT</span> program_name, beneficiary_reach, active_volunteers, target_completion_pct, q3_variance_pct<br>` +
-           `<span class="sql-keyword">FROM</span> v_udaghosh_ops_kpis<br>` +
-           `<span class="sql-keyword">ORDER BY</span> beneficiary_reach <span class="sql-keyword">DESC</span>;`,
-    time: "16.1ms",
-    headers: ["program_name", "beneficiary_reach", "active_volunteers", "target_completion_pct", "q3_variance_pct"],
-    rows: [
-      ["<code>Rural Education Drive</code>", "4,250 students", "68 volunteers", "98.4%", "<span class='status-pill success'>+12.4% vs Target</span>"],
-      ["<code>Nutrition & Food Relief</code>", "8,920 families", "112 volunteers", "102.1%", "<span class='status-pill success'>+18.7% vs Target</span>"],
-      ["<code>Health & Sanitation Camps</code>", "3,100 citizens", "45 volunteers", "94.2%", "<span class='status-pill success'>+6.5% vs Target</span>"],
-      ["<code>Digital Literacy Workshops</code>", "1,850 youth", "32 volunteers", "91.0%", "<span class='status-pill info'>+3.2% vs Target</span>"]
-    ]
-  },
   archon: {
     comment: "-- Archon AI Evaluation: Empirical LLM benchmark correctness and latency comparison (Lab 4, N=78)",
     query: `<span class="sql-keyword">SELECT</span> evaluated_model, param_size_b, <span class="sql-function">ROUND</span>(avg_correctness*<span class="sql-function">100</span>, <span class="sql-function">1</span>) <span class="sql-keyword">AS</span> correctness_pct,<br>` +
