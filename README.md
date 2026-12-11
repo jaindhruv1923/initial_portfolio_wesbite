@@ -99,9 +99,6 @@ final_work/
   - Authored complex SQL pipelines (multi-table JOINs, CTEs, Window Functions) consolidating organizational records.
   - Designed interactive Power BI executive dashboards tracking operational KPIs, performance benchmarks, and seasonal volunteer trends.
   - Built automated Excel reporting models with dynamic lookups and Pivot Tables, cutting report turnaround time.
-- **Contentora Media** (*MIS Analyst Intern*, Remote, July 2026 – Oct 2026):
-  - Engineered and maintained structured Excel MIS trackers for leadership research and commercial metrics.
-  - Standardized, normalized, and deduplicated multi-source market intelligence feeds.
 - **10 Industry Certifications**:
   - Microsoft Power BI Data Modeling & DAX Foundations
   - Microsoft Power BI ETL & Power Query Transformations

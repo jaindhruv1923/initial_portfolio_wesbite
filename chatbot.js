@@ -18,7 +18,7 @@
 He specializes in **Audit-Grade Retail BI Pipelines**, **Recruitment Intelligence ML**, and **Security-Governed Agentic AI Systems**. Dhruv is actively seeking full-time **Data Analyst, BI Analyst, and Analytics Engineering** roles.
 
 - 🎓 **Education**: B.Tech CSE (AI & Data Science), BML Munjal University (2023–2027, Final Year).
-- 💼 **Internships**: Data Analyst Intern at **Udaghosh Social Welfare Society** & MIS Analyst Intern at **Contentora Media**.
+- 💼 **Internship**: Data Analyst Intern at **Udaghosh Social Welfare Society**.
 - 🚀 **Flagship Systems**: Profitara (₹66.95L Retail BI), Naukri Saaf (2,851 Ghost Jobs ML), KAVACH (1.00 PII F1 Sentinel), Archon Copilot (78 LLM Eval Pairs).
 - 📜 **Certifications**: 10 verified industry credentials (5 Power BI/Excel, 1 CertNexus IoT Security, 4 Canva/Figma).
 - 📍 **Location**: Gurugram / Delhi NCR, India (Open to On-site, Hybrid & Remote).`
@@ -38,19 +38,14 @@ He specializes in **Audit-Grade Retail BI Pipelines**, **Recruitment Intelligenc
 - Data Structures & Algorithms (Python, C++)`
     },
     {
-      kw: ["internship", "experience", "work experience", "udaghosh", "contentora", "mis analyst", "data analyst intern"],
+      kw: ["internship", "experience", "work experience", "udaghosh", "data analyst intern"],
       title: "Professional Work Experience",
-      ans: `Dhruv has completed two concurrent professional data analytics internships:
+      ans: `Dhruv has completed a professional data analytics internship:
 
 1. **Data Analyst Intern · Udaghosh Social Welfare Society** *(July 2026 – Oct 2026)*
    - Authored complex SQL queries (Window Functions, recursive CTEs, multi-table aggregations) to audit operational databases.
    - Built interactive Microsoft Power BI executive dashboards tracking donor retention, fund disbursement velocity, and campaign ROI.
-   - Automated weekly operational MIS reports in Excel, reducing manual turnaround time by 65%.
-
-2. **MIS Analyst Intern · Contentora Media** *(July 2026 – Oct 2026)*
-   - Designed enterprise MIS reporting trackers in Excel with automated data consolidation and lookup frameworks.
-   - Conducted market intelligence and competitive data benchmarking across digital media campaigns.
-   - Applied strict data hygiene and standardization procedures across multi-source client datasets.`
+   - Automated weekly operational MIS reports in Excel, reducing manual turnaround time by 65%.`
     },
     {
       kw: ["skills", "tech stack", "tools", "technologies", "languages", "programming", "python", "sql", "power bi", "dax", "excel"],
@@ -413,7 +408,7 @@ Rather than computing one single attention function, queries, keys, and values a
 Dhruv Jain Profile:
 - Final-year B.Tech CSE (AI & Data Science) at BML Munjal University, Gurugram (Hero Group, 2023–2027).
 - Flagship projects: Profitara (Retail BI, ₹66.95L revenue, 10,000 txns, 4,918 orders, R2=0.930 CLV, AUC=0.91 churn, 52 Apriori rules, Power BI .pbix), Naukri Saaf (2,851 scraped jobs, Snorkel kappa=0.589, 5-Fold GroupKFold, LightGBM 0.920 ROC-AUC, TreeSHAP, Chrome Extension), KAVACH (1.00 PII F1, 164 Pytest passing tests), Archon Copilot (78 LLM pairs, Gemma 3 4B 71.15% correctness, CodeLlama 7B 100% pass).
-- Internships: Udaghosh (Data Analyst) & Contentora (MIS Analyst).
+- Internship: Udaghosh (Data Analyst).
 - Contact: jaindhruv1923@gmail.com, +91 99118 50506, Gurugram/Delhi NCR.
 - Resume: DhruvJain_Resume.pdf.
 
