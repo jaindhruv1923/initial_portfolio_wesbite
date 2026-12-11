@@ -17,6 +17,10 @@ from typing import Dict, Any, List, Optional
 
 def compute_sha256(content: str) -> str:
     """Compute standard SHA-256 hash of text content."""
+    if isinstance(content, bytes):
+        return hashlib.sha256(content).hexdigest()
+    if not isinstance(content, str):
+        content = str(content) if content is not None else ""
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
@@ -40,10 +44,11 @@ def generate_cryptographic_sbom(
 
     # Third-party dependencies
     for dep in dependencies:
-        dep_purl = f"pkg:pypi/{dep.lower()}@latest"
+        dep_name = str(dep).strip()
+        dep_purl = f"pkg:pypi/{dep_name.lower()}@latest"
         components.append({
             "type": "library",
-            "name": dep,
+            "name": dep_name,
             "version": "latest",
             "purl": dep_purl,
             "supplier": {"name": "PyPI Community"},
@@ -52,9 +57,9 @@ def generate_cryptographic_sbom(
 
     # File artifacts
     for f in files_changed:
-        file_path = f.get("file_path", "unknown.py")
+        file_path = f.get("file_path", "unknown.py") or "unknown.py"
         content = f.get("content", "")
-        f_hash = compute_sha256(content) if content else f.get("hash", compute_sha256(file_path))
+        f_hash = compute_sha256(content) if content else (f.get("hash") or compute_sha256(file_path))
         components.append({
             "type": "file",
             "name": file_path,

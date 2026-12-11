@@ -13,7 +13,8 @@ from sentence_transformers import SentenceTransformer
 from app.rag.ingest import Chunk
 
 COLLECTION_NAME = "kavach_repo_chunks"
-EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"  # 384-dim, small, CPU-friendly
+EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
+VECTOR_SIZE = 384
 QDRANT_PATH = "./qdrant_storage"  # local on-disk storage, gitignored
 
 _model = None
@@ -35,12 +36,12 @@ def get_client() -> QdrantClient:
     return _client
 
 
-def _ensure_collection(client: QdrantClient):
+def _ensure_collection(client: QdrantClient) -> None:
     existing = [c.name for c in client.get_collections().collections]
     if COLLECTION_NAME not in existing:
         client.create_collection(
             collection_name=COLLECTION_NAME,
-            vectors_config=qmodels.VectorParams(size=384, distance=qmodels.Distance.COSINE),
+            vectors_config=qmodels.VectorParams(size=VECTOR_SIZE, distance=qmodels.Distance.COSINE),
         )
 
 
@@ -61,15 +62,15 @@ def index_chunks(chunks: list[Chunk]) -> int:
 
     points = [
         qmodels.PointStruct(
-            id=i,
-            vector=vectors[i],
+            id=idx,
+            vector=vector,
             payload={
-                "file_path": chunks[i].file_path,
-                "chunk_index": chunks[i].chunk_index,
-                "text": chunks[i].text,
+                "file_path": chunk.file_path,
+                "chunk_index": chunk.chunk_index,
+                "text": chunk.text,
             },
         )
-        for i in range(len(chunks))
+        for idx, (chunk, vector) in enumerate(zip(chunks, vectors))
     ]
     client.upsert(collection_name=COLLECTION_NAME, points=points)
     return len(points)
