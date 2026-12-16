@@ -22,7 +22,7 @@ function findByHeadingText(headingText) {
   const headings = Array.from(document.querySelectorAll("h1, h2, h3, strong, b"));
   const heading = headings.find((h) => text(h).toLowerCase() === headingText.toLowerCase());
   if (!heading) return "";
-  let node = heading.closest("section, div") || heading.parentElement;
+  const node = heading.closest("section, div") || heading.parentElement;
   return node ? text(node) : "";
 }
 
@@ -47,7 +47,7 @@ function scrapeLinkedIn() {
     ".jobs-unified-top-card__primary-description",
     ".topcard__flavor-row"
   ]);
-  let desc = firstMatch([
+  const desc = firstMatch([
     "#job-details",
     ".jobs-description__content",
     ".jobs-box__html-content",
