@@ -20,7 +20,7 @@ class OutputFormat(str, Enum):
 class AgentStepOutput(BaseModel):
     step_number: int
     agent_name: str
-    framework: str = "Google ADK"  # 'Google ADK' or 'CrewAI'
+    framework: str = "Google ADK"
     action_type: str
     output_summary: str
     duration_ms: float
@@ -51,7 +51,7 @@ class AgentStructuredReport(BaseModel):
     """
     report_id: str
     task_goal: str
-    execution_status: str  # 'SUCCESS', 'BLOCKED', 'REQUIRES_HITL'
+    execution_status: str
     summary: str
     primary_agent: str
     collaborating_agents: List[str] = Field(default_factory=list)
