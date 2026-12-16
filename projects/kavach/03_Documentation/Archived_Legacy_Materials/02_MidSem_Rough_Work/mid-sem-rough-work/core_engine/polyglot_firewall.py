@@ -38,6 +38,8 @@ KNOWN_MALICIOUS_PACKAGES = {
 
 def parse_python_requirements(content: str) -> List[str]:
     """Extract package names from requirements.txt content."""
+    if not content or not isinstance(content, str):
+        return []
     packages = []
     for line in content.splitlines():
         line = line.strip()
@@ -52,6 +54,8 @@ def parse_python_requirements(content: str) -> List[str]:
 
 def parse_package_json(content: str) -> List[str]:
     """Extract dependency names from package.json content."""
+    if not content or not isinstance(content, str):
+        return []
     packages = []
     try:
         data = json.loads(content)
@@ -63,13 +67,15 @@ def parse_package_json(content: str) -> List[str]:
             packages.extend(dev_deps.keys())
     except Exception:
         # Fallback regex if malformed or partial snippet
-        matches = re.findall(r'"([^"@/\s]+)"\s*:\s*"(?:[\^~]?\d+[^"]*)"', content)
+        matches = re.findall(r'"([^":@/\s]+)"\s*:\s*"(?:[\^~]?\d+[^"]*)"', content)
         packages.extend(matches)
     return list(set(packages))
 
 
 def parse_js_ts_imports(code: str) -> List[str]:
     """Extract imported package names from JavaScript / TypeScript code."""
+    if not code or not isinstance(code, str):
+        return []
     packages = []
     # Match: import ... from 'pkg'
     import_from = re.findall(r'''import\s+.*?\s+from\s+['"]([^'"]+)['"]''', code)
@@ -89,6 +95,8 @@ def parse_js_ts_imports(code: str) -> List[str]:
 
 def parse_go_mod(content: str) -> List[str]:
     """Extract module paths from go.mod content."""
+    if not content or not isinstance(content, str):
+        return []
     packages = []
     in_require = False
     for line in content.splitlines():
@@ -115,7 +123,10 @@ def audit_polyglot_manifest_or_code(content: str, language_or_ecosystem: str) ->
     Audits packages across Python, JavaScript/TypeScript (npm), and Go.
     Returns safe vs quarantined packages, detected typosquats, and SBOM details.
     """
-    if not content or not content.strip():
+    if not language_or_ecosystem or not isinstance(language_or_ecosystem, str):
+        language_or_ecosystem = str(language_or_ecosystem or "")
+
+    if not content or not isinstance(content, str) or not content.strip():
         return {
             "is_safe": True,
             "ecosystem": language_or_ecosystem,
