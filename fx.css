@@ -1,0 +1,158 @@
+/* Layer on top of site.css: the data-analyst look. Dot-matrix hero, mono labels, quiet motion, pause switch. Canvas 2D only. */
+:root{--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+
+/* mono for data-ish labels only */
+.when,.nlist time,.wk time,.tag,.fl-n,.pn-f,.post .meta,.flist em,.hint,.proj h3 small,.cap b,.pagernav small,.gh-zones,.bar span,.bars .note,.lab-note,.ticker span{font-family:var(--mono);letter-spacing:0}
+.when,.nlist time,.wk time,.pn-f,.post .meta,.pagernav small{font-weight:500;font-size:13.5px}
+.tag{font-weight:600;font-size:12px}
+.ticker span{font-weight:600;font-size:.72em}
+.ticker .t{animation-duration:75s}
+
+/* page load: one sequence, signature first */
+.site-h{animation:hin .5s var(--ease) both}
+@keyframes hin{from{transform:translateY(-100%)}}
+.in1{animation:up .45s var(--ease) .1s both}.in2{animation:up .45s var(--ease) .16s both}.in3{animation:up .45s var(--ease) .22s both}.in4{animation:up .45s var(--ease) .28s both}
+
+/* the signature: a name made of dots */
+.hero h1.sigh{position:relative}
+.hero h1.sigh i{color:transparent;animation:none}
+.hero h1.sigh .w:last-child::after{display:none}
+canvas.sig{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+
+/* headings are typed in, everything else is simply there */
+.js .rv{opacity:1;transform:none;transition:none}
+/* visible by default: a fully clipped heading is never reported as seen, so it must not start hidden */
+.js h2.rv.seen{animation:typein .4s steps(16,end) both}
+@keyframes typein{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.js h2.rv::after{content:"";display:inline-block;width:.07em;height:.74em;margin-left:.12em;background:currentColor;vertical-align:-.02em;opacity:0}
+.js h2.rv.seen::after{animation:caret .9s steps(1) 2 .35s}
+@keyframes caret{0%,100%{opacity:1}50%{opacity:0}}
+
+/* faint dot grids behind About and Contact */
+.hasgrid{position:relative;overflow:hidden}
+.hasgrid>.wrap{position:relative;z-index:1}
+canvas.dotgrid{position:absolute;inset:0;width:100%;height:100%;opacity:.13;pointer-events:none;z-index:0}
+
+/* progress line */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);z-index:200;pointer-events:none}
+
+/* pause switch */
+.pause-btn{display:block;margin:18px 0 0;font:600 12px/1 var(--mono);background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);padding:8px 10px;cursor:pointer}
+.pause-btn:hover{background:var(--ink);color:#fff}
+html.paused *,html.paused *::before,html.paused *::after{animation-play-state:paused!important}
+main>.pause-btn{margin:0 auto 28px}
+
+/* the chat button stays small so it does not sit on top of the text */
+.ask-open{width:52px;height:52px;padding:0;border-radius:50%;font-size:0}
+.ask-open::before{content:"Ask";font:700 14px var(--sans)}
+
+/* the other projects, compact */
+.also{border-top:1px solid var(--ink);padding-top:34px;margin-top:10px}
+.also h3{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.02em}
+.also-i{color:var(--mute);margin-bottom:22px}
+.also-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.mini{border:1px solid var(--ink);padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.mini img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--ink)}
+.mini h4{font-size:22px;font-weight:800;margin-top:6px}
+.mini p{font-size:15px;line-height:1.45}
+.mini .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto;padding-top:8px}
+.mini .acts a{font-weight:700}
+@media (max-width:860px){.also-grid{grid-template-columns:1fr}}
+
+/* custom cursor: dot and ring, fine pointers only */
+.cur,.cur-r{display:none;position:fixed;left:0;top:0;pointer-events:none;z-index:300;border-radius:50%;mix-blend-mode:difference;background:#fff}
+.cur-r{background:transparent;border:1.5px solid #fff;transition:width .2s var(--ease),height .2s var(--ease)}
+.has-cur .cur,.has-cur .cur-r{display:block}
+.cur{width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+.cur-r{width:32px;height:32px;margin:-16px 0 0 -16px}
+.cur-r.big{width:54px;height:54px;margin:-27px 0 0 -27px}
+.cur-r.hide,.cur.hide{opacity:0}
+
+/* thread: a packet travels the pipeline, a node pulses once when reached */
+@media (min-width:1100px){
+  .thread .tp{top:0;left:-1px;width:4px;height:14px;background:#fff;animation:pkt 5s linear infinite;opacity:.9}
+  .thread .tn.pulse{animation:np .8s ease-out 1}
+}
+@keyframes pkt{from{transform:translateY(0)}to{transform:translateY(var(--end,100vh))}}
+@keyframes np{0%{box-shadow:0 0 0 0 #fff}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+
+/* sql lab: typing caret, rows arriving, hover */
+.lab-ed.typing pre::after{content:"\258D";color:#fff;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lab-out tbody tr{animation:rowin .3s var(--ease) both;animation-delay:calc(var(--i,0)*38ms)}
+@keyframes rowin{from{opacity:0;transform:translateX(-8px)}}
+.lab-out tbody tr:hover td{background:#ffffff1a}
+
+/* corrections: the fake bar glitches once, the honest one draws cleanly */
+.bar.fake .t i.gl{animation:glitch .5s steps(2,end) 1}
+@keyframes glitch{0%{transform:translateX(0)}15%{transform:translateX(-7px);clip-path:inset(8% 0 52% 0)}35%{transform:translateX(8px);clip-path:inset(56% 0 6% 0)}55%{transform:translateX(-4px);clip-path:inset(20% 0 30% 0)}75%{transform:translateX(5px);clip-path:inset(0 0 0 0)}100%{transform:none}}
+
+/* case pages: dashboard viewer */
+.dash .stage a{position:relative;overflow:hidden}
+.dash .stage a img{transition:transform .7s var(--ease)}
+.dash .stage a:hover img,.dash .stage a:focus-visible img{transform:scale(1.035)}
+.dash .stage a::after{content:"Open full size \2197";position:absolute;right:12px;bottom:12px;background:var(--ink);color:#fff;font:600 12px/1.2 var(--mono);padding:7px 10px;line-height:1.2}
+
+/* window panes on the building, so it reads as line art */
+.fl-w i{position:relative}
+.fl-w i::before,.fl-w i::after{content:"";position:absolute;background:currentColor;opacity:.45}
+.fl-w i::before{left:50%;top:0;bottom:0;width:1.5px;margin-left:-.75px}
+.fl-w i::after{top:50%;left:0;right:0;height:1.5px;margin-top:-.75px}
+.bld.done .floor:not(.on) .fl-w i::before,.bld.done .floor:not(.on) .fl-w i::after{background:var(--paper);opacity:.55}
+.floor.on .fl-w i::before,.floor.on .fl-w i::after{background:var(--ink)}
+
+/* view transitions between pages (falls back to a normal navigation) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+
+/* first screen on small phones: everything above the fold */
+@media (max-width:700px){
+  .hero{justify-content:flex-start;padding-top:14px;padding-bottom:14px}
+  .hero h1{font-size:clamp(54px,17.5vw,110px);margin-bottom:10px}
+  .lead{font-size:16px;line-height:1.35;margin-bottom:12px}
+  .hero .btns{gap:8px;margin-bottom:12px}
+  .hero .btn{padding:9px 13px;font-size:14px}
+  .fast{grid-template-columns:minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.3fr);margin-bottom:10px}
+  .fast li,.fast li+li{padding:8px 8px 0 0;border-bottom:0}
+  .fast li+li{padding-left:8px;border-left:1px solid var(--rule)}
+  .fast b{font-size:clamp(18px,5.4vw,26px);white-space:nowrap}
+  .fast span{font-size:11px;line-height:1.3}
+  .want{font-size:12.5px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .js h2.rv.seen{animation:none}
+  .has-cur .cur,.has-cur .cur-r{display:none}
+  .site-h{animation:none}
+  @view-transition{navigation:none}
+}
+
+/* a row under each project screenshot, so the column beside the text is not left empty */
+@media (min-width:861px){.proj .shots{display:flex;flex-direction:column;align-self:stretch}}
+.built{list-style:none;margin-top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.shots figcaption+.built{margin-top:auto}
+.built li{padding:14px 10px 14px 0}
+.built li+li{padding-left:14px;border-left:1px solid var(--rule)}
+.built b{display:block;font-size:clamp(26px,2.6vw,38px);line-height:1;font-weight:900;font-stretch:112%}
+.built span{display:block;font-size:13.5px;line-height:1.3;margin-top:4px}
+
+/* what I'm good at: a claim, and the thing that backs it */
+.strengths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,44px);margin-top:26px}
+.str{border-top:2px solid var(--ink);padding:18px 0 26px;display:flex;flex-direction:column;gap:8px}
+.str h3{font-size:clamp(19px,1.8vw,23px);line-height:1.2;font-weight:800;letter-spacing:-.015em}
+.str p{font-size:15.5px;line-height:1.5}
+.str a{margin-top:auto;font-weight:700;font-size:14.5px;align-self:flex-start}
+@media (max-width:900px){.strengths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.strengths{grid-template-columns:minmax(0,1fr)}}
+
+/* dot charts in the gaps between sections, with the padding around them eased */
+.trace{position:relative;height:clamp(96px,11vw,140px);max-width:calc(var(--max) - 2 * var(--pad));width:calc(100% - 2 * var(--pad));margin:0 auto}
+.trace canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sec:has(+ .trace){padding-bottom:clamp(20px,2.4vw,34px)}
+.trace + .sec{padding-top:clamp(28px,3vw,44px)}
+
+/* footer on one line with no blank strip under it, leaving room on the right for the Ask button */
+.foot .row{align-items:center;padding-right:72px}
+.foot .row .pause-btn{margin:0}
+.sec.contact{padding-bottom:20px}
+footer.foot{margin-top:clamp(28px,3.5vw,48px)}

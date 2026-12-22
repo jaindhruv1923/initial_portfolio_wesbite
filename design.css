@@ -1,0 +1,429 @@
+/* design.css: load after site.css, fx.css and case.css. Style only.
+   Foundations and previewed parts first, then every other section. */
+
+/* ---------- foundations: one scale, one rhythm, one rule system ---------- */
+:root{
+  --t-xs:12.5px;--t-s:14.5px;--t-m:17px;--t-l:21px;--t-xl:27px;--t-2xl:40px;
+  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:104px;
+  --hair:1px solid var(--ink);--heavy:3px solid var(--ink);--faint:1px solid var(--rule);
+  /* every full-width band starts on the same left edge as the 1240px column */
+  --edge:max(var(--pad),calc((100% - var(--max)) / 2 + var(--pad)));
+}
+body{font-size:var(--t-m);font-kerning:normal;text-rendering:optimizeLegibility}
+
+/* one link style */
+main p a:not([class]),.acts a:not(.cta),.str a{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
+main p a:not([class]):hover,.acts a:not(.cta):hover,.str a:hover{text-decoration-thickness:2px}
+
+/* one button style */
+.btn,.cv,.menu-btn,.deck-bar button{border:var(--hair);border-radius:0;font-family:var(--sans);font-weight:700;letter-spacing:0;transition:background-color .2s,color .2s,box-shadow .2s}
+.btn{padding:12px 22px;font-size:15px}
+.btn:hover{transform:none}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:inset 0 -4px 0 var(--g)}
+
+/* ---------- header and menu ---------- */
+.site-h{border-bottom:var(--hair)}
+.site-h .in{height:58px;padding-inline:var(--edge)}
+.brand{font-size:19px;font-stretch:122%;font-weight:900;letter-spacing:-.025em}
+.cv{font-size:var(--t-s);padding:7px 18px;background:var(--ink);color:#fff}
+.cv:hover{box-shadow:inset 0 -4px 0 var(--g)}
+.site-h nav a,.site-h nav .more summary{position:relative;font-size:var(--t-s);font-weight:600;background-image:none}
+.site-h nav a:hover{text-decoration:underline;text-underline-offset:.5em;text-decoration-thickness:1px}
+/* where you are: one data point */
+@media (min-width:1241px){
+  .site-h nav>a[aria-current]::after{content:"";position:absolute;left:50%;bottom:-9px;width:7px;height:7px;margin-left:-3.5px;background:var(--g)}
+  .site-h nav .drop{box-shadow:none;border:var(--hair);border-top:var(--heavy)}
+}
+@media (max-width:1240px){
+  .site-h nav{padding:0 var(--pad) var(--s2);max-height:calc(100svh - 58px);overflow:auto}
+  .site-h nav a{font-size:var(--t-l);font-weight:700;font-stretch:110%;padding:13px 0;border-bottom:var(--faint)}
+  .site-h nav a[aria-current]::before{content:"";display:inline-block;width:9px;height:9px;background:var(--g);margin-right:12px}
+}
+
+/* ---------- first screen ---------- */
+.hero{padding-inline:var(--edge)}
+.hero h1{font-size:clamp(56px,min(11.2vw,22vh),188px);margin-bottom:clamp(10px,2.2vh,28px)}
+.lead{font-size:clamp(18px,min(1.75vw,3.3vh),24px);line-height:1.38;max-width:48ch;font-weight:500;text-wrap:pretty}
+.hero .btns{margin-bottom:clamp(14px,2.8vh,36px)}
+/* the three numbers read as one report table */
+.fast{max-width:none;border-top:var(--heavy);border-bottom:var(--hair);margin-bottom:clamp(10px,1.8vh,22px)}
+.fast li,.fast li+li{padding:clamp(8px,1.5vh,18px) var(--s3) clamp(8px,1.5vh,18px) 0}
+.fast li+li{padding-left:var(--s3);border-left:var(--faint)}
+.fast b{font-family:var(--mono);font-weight:600;font-stretch:normal;font-size:clamp(30px,min(4.2vw,7.6vh),58px);letter-spacing:-.06em;margin-bottom:var(--s1)}
+.fast span{font-size:var(--t-s);max-width:36ch;text-wrap:balance}
+.want{font-size:var(--t-s)}
+
+/* ---------- projects: the two leads ---------- */
+#projects>.wrap>h2{margin-bottom:var(--s4)}
+.proj{border-top:var(--heavy);padding:var(--s4) 0 var(--s5)}
+.proj:last-of-type{border-bottom:0}
+.proj-text{display:flex;flex-direction:column;align-items:flex-start}
+.proj h3{font-size:clamp(48px,6vw,84px);font-stretch:122%;letter-spacing:-.045em;line-height:.9;margin-bottom:var(--s2)}
+.proj h3 small{display:block;font-family:var(--mono);font-size:var(--t-xs);font-weight:600;margin:0 0 var(--s2);vertical-align:0}
+.proj .when{margin-bottom:var(--s2)}
+.proj .q{font-size:var(--t-l);line-height:1.32;font-stretch:104%;text-wrap:balance;max-width:28ch}
+.proj .sum{font-size:16px;line-height:1.62;color:var(--mute);margin-bottom:var(--s3)}
+.nums{align-self:stretch;border-top:var(--hair);margin-bottom:var(--s3)}
+.nums li{display:grid;grid-template-columns:minmax(8.4ch,auto) 1fr;gap:var(--s2);align-items:baseline;padding:11px 0;font-size:var(--t-s)}
+.nums b{font-family:var(--mono);font-weight:600;font-stretch:normal;font-size:22px;letter-spacing:-.05em;min-width:0}
+.cta{border-bottom:var(--heavy);font-size:var(--t-m)}
+/* the motion strip closes the column, so the name lines up with the top of the screenshot */
+.proj .fxmini{order:9;height:56px;margin:var(--s4) 0 0;border-top:var(--faint);border-bottom:var(--faint)}
+
+/* one frame for screenshots */
+.stage{border:var(--hair);background:var(--soft)}
+.tabs button{font:700 var(--t-s) var(--sans);border:var(--hair);padding:10px 18px}
+.cap{font-size:var(--t-s);line-height:1.55;margin-top:14px}
+.cap b{font-family:var(--sans);font-weight:800}
+.built{border-top:var(--hair);border-bottom:var(--faint)}
+.built b{font-family:var(--mono);font-weight:600;font-stretch:normal;letter-spacing:-.06em;font-size:clamp(24px,2.3vw,32px)}
+
+/* ---------- project pages: heading, picture, side panel ---------- */
+.blk{padding:var(--s5) 0 var(--s6);border-bottom:var(--hair)}
+.blk h2{font-size:clamp(38px,5vw,68px);font-stretch:120%;letter-spacing:-.04em;line-height:.95;padding-top:var(--s3);border-top:var(--heavy);margin-bottom:var(--s3)}
+.lede{font-size:var(--t-l);line-height:1.55;max-width:62ch}
+.walk{gap:var(--s5);margin-top:var(--s4)}
+.feature{border-top:var(--hair);padding-top:var(--s3)}
+.feature h3{font-size:var(--t-xl);font-stretch:112%;letter-spacing:-.025em}
+.feature p{max-width:68ch;color:var(--mute);margin-bottom:var(--s3)}
+/* same inset as before (10px), so pictures keep their size */
+.frame{border:var(--hair);padding:9px;box-shadow:none}
+.frame img{border:var(--faint)}
+.info{border-top:var(--heavy)}
+.info>div{justify-content:flex-start;flex:0 0 auto;padding:var(--s2) 0 18px}
+.info>div:last-child{flex:1 0 auto;border-bottom:var(--hair)}
+.info .big{font-family:var(--mono);font-weight:600;font-stretch:normal;letter-spacing:-.07em;font-size:clamp(36px,3.8vw,54px)}
+.info .lab{font-size:var(--t-s);color:var(--mute);font-weight:600}
+.info h4{font-size:var(--t-s);font-stretch:112%;margin-bottom:var(--s1)}
+.info ul:not(.chips) li{font-size:var(--t-s);line-height:1.5;padding:4px 0 4px 18px}
+.info ul:not(.chips) li::before{width:6px;height:6px;top:.8em;background:var(--ink)}
+.info p{font-size:var(--t-s);line-height:1.6}
+.info .chips li{border:var(--hair);font-size:13.5px}
+
+@media (max-width:700px){
+  .hero h1{font-size:clamp(54px,17.5vw,110px)}
+  .lead{font-size:16px}
+  .btn{padding:10px 14px;font-size:14px}
+  .fast b{font-size:clamp(17px,5vw,24px)}
+  .fast li,.fast li+li{padding:8px 8px 8px 0}
+  .fast li+li{padding-left:8px}
+  .fast span{font-size:11px}
+  .want{font-size:12.5px}
+  .proj{padding:var(--s3) 0 var(--s4)}
+  .blk{padding:var(--s4) 0 var(--s5)}
+}
+
+/* =====================================================================
+   The rest of the site
+   ===================================================================== */
+
+/* section rhythm and headings: one heavy rule opens every chapter */
+.sec{padding:var(--s6) 0}
+.sec h2{font-size:clamp(44px,6.6vw,104px);font-weight:900;font-stretch:125%;letter-spacing:-.048em;line-height:.9;margin-bottom:var(--s4)}
+.sec .intro{font-size:var(--t-l);line-height:1.5;margin:calc(-1 * var(--s2)) 0 var(--s4)}
+#about>.wrap>h2,#strengths>.wrap>h2,#projects>.wrap>h2,#building>.wrap>h2,#posts>.wrap>h2,#files>.wrap>h2{border-top:var(--heavy);padding-top:var(--s3)}
+.sec.rule-top{border-top:0}
+
+/* motion, one quiet system */
+.ticker{padding:13px 0;font-size:clamp(18px,1.8vw,24px);border-block:var(--hair)}
+.ticker .t{animation-duration:95s}
+.ticker span::after{content:"/";color:#8a8a8a}
+canvas.dotgrid{opacity:.09}
+.fxmini{opacity:.75}
+.trace{border-bottom:var(--faint)}
+.cur-r{width:26px;height:26px;margin:-13px 0 0 -13px}
+.cur-r.big{width:44px;height:44px;margin:-22px 0 0 -22px}
+
+/* about: a large standfirst beside the portrait */
+.about{grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:var(--s5)}
+.about p{font-size:clamp(17px,1.45vw,20px);line-height:1.6;color:var(--mute)}
+.about p:first-child{font-size:clamp(24px,2.7vw,36px);line-height:1.28;font-weight:700;font-stretch:108%;letter-spacing:-.022em;color:var(--ink);text-wrap:balance;margin-bottom:var(--s3)}
+.about figure{border:var(--hair);border-top:var(--heavy)}
+.about figcaption{font:500 var(--t-xs) var(--mono);border-top:var(--hair);padding:10px 12px}
+
+/* strengths: a ruled ledger; a cell turns black under the pointer */
+.strengths{gap:0;margin-top:var(--s4);border-top:var(--heavy);border-left:var(--hair)}
+.str{border:0;border-right:var(--hair);border-bottom:var(--hair);padding:var(--s3) var(--s3) var(--s3);gap:var(--s2);min-height:250px;transition:background-color .2s,color .2s}
+.str h3{font-size:clamp(22px,2.2vw,31px);font-weight:900;font-stretch:118%;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+.str p{font-size:15.5px;line-height:1.6;color:var(--mute);transition:color .2s}
+.str a{font-size:var(--t-s)}
+.str:hover,.str:focus-within{background:var(--ink);color:#fff}
+.str:hover p,.str:focus-within p{color:#d0d0d0}
+.str:focus-within a:focus-visible{outline-color:#fff}
+
+/* the three smaller projects, clearly second rank */
+.also{border-top:var(--hair);padding-top:var(--s4);margin-top:0}
+.also h3{font-size:var(--t-2xl);font-stretch:120%;font-weight:900;letter-spacing:-.038em}
+.mini{border:0;border-top:var(--heavy);outline:var(--faint);outline-offset:-1px;transition:outline-color .2s}
+.mini:hover{outline-color:var(--ink)}
+.mini img{border:var(--hair)}
+.mini h4{font-size:var(--t-xl);font-stretch:118%;font-weight:900;letter-spacing:-.03em}
+.mini p{color:var(--mute)}
+.mini .when{font:500 var(--t-xs) var(--mono)}
+.mini .acts{border-top:var(--faint);padding-top:var(--s2)}
+
+/* SQL lab: an instrument on black */
+#lab>.wrap>h2{border-top:3px solid #fff;padding-top:var(--s3)}
+.lab-side{border:1px solid #ffffff3a;border-top:3px solid #fff;padding:var(--s2)}
+.lab-side h3{font-size:var(--t-m);font-stretch:118%;font-weight:900}
+.lab-picks button,.lab-bar button,.lab-side .peek{border-width:1px;border-radius:0;font-weight:700}
+.lab-picks button{padding:9px 15px}
+.lab-picks .grp,.lab-side .proj{color:#cfcfcf;font-weight:600}
+.lab-picks .grp::before,.lab-side .proj::before{content:"";display:inline-block;width:7px;height:7px;background:var(--g);margin-right:9px}
+.lab-note{border-left:1px solid #fff;font-size:var(--t-s)}
+.lab-ed{border:1px solid #ffffff55;border-top:3px solid #fff}
+.lab-bar button{padding:11px 24px}
+.lab-bar button.go:hover:not(:disabled){background:#fff;border-color:#fff;color:var(--ink);box-shadow:inset 0 -4px 0 var(--g)}
+.lab-out{border-color:#ffffff3a}
+.lab-out th{color:#fff;border-bottom:2px solid #fff;background:#141414}
+.lab-out tbody tr:nth-child(even) td{background:#ffffff0a}
+.lab-out tbody tr:hover td{background:#ffffff1f}
+.lab-foot{border-top:1px solid #ffffff3a;padding-top:var(--s2);max-width:none}
+
+/* experience, skills, notes: heading held in a left column */
+@media (min-width:1000px){
+  #experience>.wrap,#skills>.wrap,#notes>.wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--s4);align-items:start;align-content:start}
+  #experience>.wrap>h2,#skills>.wrap>h2,#notes>.wrap>h2{grid-column:1;grid-row:1/span 4;position:sticky;top:90px;font-size:clamp(34px,3.7vw,52px);font-stretch:112%;letter-spacing:-.045em;border-top:var(--heavy);padding-top:var(--s3);margin:0}
+  #experience>.wrap>:not(h2),#skills>.wrap>:not(h2),#notes>.wrap>:not(h2){grid-column:2;min-width:0}
+  #notes>.wrap>.intro{margin:0 0 var(--s3)}
+}
+.rows3{border-top:var(--heavy)}
+.xp{grid-template-columns:minmax(118px,150px) minmax(0,1fr);gap:var(--s3);border-bottom:var(--hair);padding:var(--s4) 0}
+.xp h3{font-size:clamp(26px,2.7vw,38px);font-weight:900;font-stretch:116%;letter-spacing:-.035em;margin-bottom:var(--s1)}
+.xp li::before{width:6px;height:6px;top:.95em}
+dl.skills{border-top:var(--heavy)}
+dl.skills div{grid-template-columns:minmax(140px,1fr) 2.6fr;border-bottom:var(--hair);padding:var(--s3) 0;gap:var(--s3)}
+dl.skills dt{font-stretch:116%;font-weight:900;letter-spacing:-.02em;font-size:var(--t-l);line-height:1.2}
+dl.skills dd{font-size:var(--t-m);line-height:1.6}
+.certs h3{font-size:var(--t-xl);font-stretch:116%;font-weight:900;letter-spacing:-.03em}
+.certs ul{border-top:var(--hair)}
+.certs li a{padding:16px 4px;text-decoration:none}
+.certs li a:hover,.certs li a:focus-visible{background:var(--ink);color:#fff;padding-left:16px;padding-right:16px}
+.nlist{border-top:var(--heavy)}
+.nlist li{grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:var(--s3);padding:var(--s3) 0;border-bottom:var(--hair)}
+.nlist h3{font-stretch:112%;font-weight:900;letter-spacing:-.025em}
+.nlist p{color:var(--mute);font-size:16px}
+.tag{border:var(--hair);padding:3px 9px}
+
+/* internship building */
+.bld{gap:var(--s5)}
+.floors{border-width:2px}
+.fl-m{font-stretch:122%;letter-spacing:-.045em}
+.panel{border-top:var(--heavy)}
+.panel h3{font-size:clamp(28px,3.4vw,48px);font-weight:900;font-stretch:118%;letter-spacing:-.04em;line-height:1}
+.wk{border-top:var(--hair)}
+.wk h4{font-stretch:110%;letter-spacing:-.015em}
+.chips li{border:var(--hair)}
+.bld-foot{font:500 var(--t-xs) var(--mono)}
+
+/* corrections: the honesty moment gets the biggest figures */
+#corrections>.wrap>h2{border-top:3px solid #fff;padding-top:var(--s3)}
+.corr{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.corr p{font-size:var(--t-m);color:#d0d0d0}
+.corr p b{color:#fff;font-family:var(--mono);font-weight:600}
+.bars{border:1px solid #ffffff55;border-top:3px solid #fff}
+.dark .bars{border-color:#ffffff55;border-top-color:#fff}
+.bars h3{font-stretch:118%;font-weight:900;font-size:var(--t-l)}
+.bar{margin-bottom:var(--s2)}
+.bar .t{height:54px}
+.bar .t i,.bar .t i b{font-family:var(--mono);font-weight:600;font-size:var(--t-l)}
+#corrections .btn{margin-top:var(--s1)}
+.prose .bars{border:var(--hair);border-top:var(--heavy)}
+.prose h2{border-top:var(--hair);padding-top:var(--s3);font-stretch:118%;font-weight:900}
+
+/* posts */
+.filters button{border:var(--hair);padding:10px 17px;font-size:var(--t-s)}
+.arrow{border:var(--hair);border-radius:0}
+.post{border:var(--hair);border-top:var(--heavy);padding:var(--s3)}
+.post .meta{border-bottom:var(--faint);padding-bottom:var(--s1);font-size:var(--t-xs)}
+.post p{font-size:15.5px;line-height:1.6}
+.post img{border:var(--hair)}
+.pager .bar2{height:1px}
+.pager .bar2 i{height:3px;margin-top:-1px}
+
+/* files */
+.sub{font-stretch:118%;font-weight:900;letter-spacing:-.03em;font-size:var(--t-xl)}
+.flist{border-top:var(--heavy)}
+.flist a{text-decoration:none;border-bottom:var(--hair);padding:19px 4px}
+.flist a:hover,.flist a:focus-visible{background:var(--ink);color:#fff;padding-inline:16px}
+.flist .go{font:600 var(--t-xs) var(--mono)}
+
+/* contact and footer */
+.sec.contact{border-top:var(--hair)}
+.contact h2{font-size:clamp(58px,13.5vw,196px);line-height:.86;border-top:3px solid #fff;padding-top:var(--s4)}
+.contact .big{font-size:clamp(20px,2.4vw,32px);font-weight:600;line-height:1.32;max-width:30ch;text-wrap:balance}
+.dark .btn{border:1px solid #fff}
+.dark .btn.solid{background:#fff;color:var(--ink)}
+.dark .btn:hover,.dark .btn.solid:hover{background:#fff;border-color:#fff;color:var(--ink);box-shadow:inset 0 -4px 0 var(--g)}
+.contact .btns .btn{padding:17px 30px;font-size:var(--t-m)}
+footer.foot{border-top:1px solid #ffffff55;font:500 var(--t-xs)/1.6 var(--mono)}
+.pause-btn{border:1px solid currentColor}
+.dark .pause-btn,.fx-band .pause-btn{background:transparent;color:#fff}
+.dark .pause-btn:hover,.fx-band .pause-btn:hover{background:#fff;color:var(--ink)}
+
+/* chat button and panel */
+.ask-open{width:46px;height:46px;border-radius:0;right:10px;bottom:10px;border:1px solid #fff;box-shadow:0 0 0 1px var(--ink)}
+.ask-open:hover{background:var(--ink);color:#fff;box-shadow:inset 0 -4px 0 var(--g),0 0 0 1px var(--ink)}
+.ask-panel{border:1px solid var(--ink);border-top:3px solid var(--ink);box-shadow:none;outline:1px solid #fff}
+.ask-head{padding:14px 16px;font-stretch:118%}
+.ask-close{border-width:1px}
+.ask-log p{border:var(--faint)}
+.ask-log .bot{background:#fff}
+.ask-log .me{border-color:var(--ink)}
+.ask-chips button{border:var(--hair)}
+.ask-chips button:focus-visible,.ask-panel input:focus-visible{outline-offset:-3px}
+.ask-panel form{border-top:var(--hair)}
+.ask-panel form button{border-left:var(--hair)}
+.ask-panel form button:hover{background:var(--ink);color:#fff;box-shadow:inset 0 -4px 0 var(--g)}
+
+/* ---------- project pages ---------- */
+.case-hero{padding:var(--s6) 0 var(--s5)}
+.case-hero h1{font-size:clamp(56px,11.6vw,176px);font-stretch:125%;letter-spacing:-.055em;line-height:.86;margin-bottom:var(--s3)}
+.case-hero .q{font-size:clamp(22px,2.8vw,38px);font-stretch:110%;letter-spacing:-.025em;line-height:1.18;text-wrap:balance;border-top:1px solid #ffffff66;padding-top:var(--s2)}
+.case-hero .sum{font-size:var(--t-m);line-height:1.65;color:#d0d0d0;max-width:58ch}
+.back{font:600 var(--t-xs) var(--mono)}
+.glance{border-bottom:var(--heavy)}
+.glance div{padding-block:var(--s3)}
+.glance dt{font-stretch:118%;font-weight:900;font-size:var(--t-m);margin-bottom:var(--s1)}
+.glance dd{font-size:15.5px;color:var(--mute);line-height:1.55}
+.steps{border-top:var(--hair)}
+.steps li{grid-template-columns:64px 1fr;border-bottom:var(--faint);padding:var(--s3) 0}
+.steps li::before{font-family:var(--mono);font-weight:600;font-stretch:normal;font-size:var(--t-2xl);letter-spacing:-.06em}
+.steps h3{font-stretch:112%;letter-spacing:-.02em;font-size:var(--t-l)}
+.steps p{color:var(--mute);font-size:16px}
+.stats{border-top:var(--hair)}
+.stat{border-bottom:var(--hair);padding-block:var(--s3)}
+.stat b{font-family:var(--mono);font-weight:600;font-stretch:normal;letter-spacing:-.07em}
+.ul-plain li,.routes li{padding-block:13px}
+.ul-plain li::before{width:6px;height:6px;top:1.35em}
+.honest{border:var(--hair);border-top:var(--heavy);box-shadow:none;padding:var(--s4)}
+.honest h2{border:0;padding:0;font-size:var(--t-2xl)}
+.honest h2::after{content:"";display:inline-block;width:10px;height:10px;background:var(--g);margin-left:12px}
+.info pre{border-top:3px solid var(--ink)}
+.deck-bar{border-top:var(--heavy)}
+.deck-bar button{padding:10px 18px}
+.deck-bar button:hover{background:var(--ink);color:#fff}
+.deck-count{font-variant-numeric:tabular-nums}
+.deck-thumbs button{border:var(--faint)}
+.deck-thumbs button[aria-current]{border:3px solid var(--ink)}
+dialog.lb{border:1px solid #fff;border-top:3px solid #fff;padding:14px}
+dialog.lb::backdrop{background:rgba(10,10,10,.94)}
+dialog.lb button{border-width:1px}
+dialog.lb p{color:#d0d0d0}
+.gh-in,.gh-out{border:var(--hair);border-top:var(--heavy)}
+.gh-verdict{font-stretch:120%;letter-spacing:-.035em}
+.pagernav{border-top:var(--heavy)}
+.pagernav a{padding-block:var(--s5)}
+.pagernav span{font-size:clamp(28px,5vw,76px);font-stretch:124%;letter-spacing:-.045em;line-height:1}
+
+/* ---------- small screens ---------- */
+@media (max-width:700px){
+  .sec{padding:var(--s5) 0}
+  .case-hero{padding:var(--s5) 0 var(--s4)}
+  .case-hero h1{font-size:clamp(46px,14.5vw,96px)}
+  .about{grid-template-columns:1fr}
+  .about figure{max-width:300px}
+  .str{min-height:0}
+  .xp,.nlist li,dl.skills div{grid-template-columns:1fr;gap:var(--s1)}
+  .bar .t{height:40px}
+  /* the chat button lives in the header here, so it never sits on content */
+  .ask-open{top:9px;bottom:auto;right:calc(var(--pad) + 164px);width:40px;height:40px;border-color:var(--ink);background:#fff;color:var(--ink);box-shadow:none;z-index:45}
+  .ask-open::before{font-size:12.5px}
+}
+@media (max-width:370px){.ask-open{top:auto;bottom:8px;right:8px}}
+@media (prefers-reduced-motion:reduce){.str,.str p,.mini{transition:none}}
+
+/* narrow windows: keep the chat button off the text and off the header's neighbours */
+@media (min-width:701px) and (max-width:1080px){.ask-open{width:40px;height:40px;right:4px}}
+@media (max-width:700px){
+  .brand{font-size:16px;font-stretch:112%}
+  .ask-open{right:calc(var(--pad) + 180px);width:36px;height:36px;top:11px}
+  .pagernav a{padding-inline:14px;min-width:0}
+  .pagernav span{font-size:clamp(19px,6vw,28px);font-stretch:110%;overflow-wrap:anywhere}
+  .pagernav{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+/* the role, readable at a glance */
+.lead strong{font-weight:900;font-stretch:112%;letter-spacing:-.015em;box-shadow:inset 0 -.14em 0 var(--g);white-space:nowrap}
+
+/* phones down to 360px: compact header buttons so name, Ask, Menu and Resume sit side by side */
+@media (max-width:700px){
+  .tools{gap:7px}
+  .cv,.menu-btn{font-size:13px;padding:7px 10px}
+  .site-h .in{gap:8px}
+  .ask-open{right:calc(var(--pad) + 147px);width:34px;height:34px;top:12px}
+  .acts .cta{margin-right:6px}
+}
+
+/* keyboard focus stays visible on every black surface */
+.ask-head :focus-visible,dialog.lb :focus-visible,.str:focus-within :focus-visible,.pagernav a:focus-visible{outline-color:#fff}
+.pagernav a:focus-visible{background:var(--ink);color:#fff;outline-offset:-6px}
+
+/* the name: solid, full size, closed by one green data point */
+@media (min-width:701px){.hero h1{font-size:clamp(60px,min(13vw,24.5vh),208px);letter-spacing:-.05em;margin-bottom:clamp(8px,1.8vh,26px)}}
+.hero h1 .w{padding-bottom:.07em}
+.hero h1 .w:last-child{padding-right:.2em}
+.hero h1 .w:last-child::after{left:auto;right:.02em;bottom:.14em;width:.135em;height:.135em;transform:scale(0);animation:namedot .45s var(--ease) 1s forwards}
+@keyframes namedot{to{transform:scale(1)}}
+@media (max-width:700px){.hero h1 .w:last-child{display:table}}
+@media (prefers-reduced-motion:reduce){.hero h1 .w:last-child::after{width:.135em;transform:none}}
+
+/* sound: one switch and a volume bar in the header, and a notice before anything plays */
+.snd{display:flex;align-items:center;gap:8px}
+.snd button{font:600 12px/1 var(--mono);min-width:12ch;padding:9px 10px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.snd button[aria-pressed=true]{background:var(--ink);color:#fff}
+.snd input{width:88px;accent-color:var(--ink);cursor:pointer}
+.snd-note{position:fixed;left:14px;bottom:14px;z-index:70;width:min(440px,calc(100vw - 28px));background:var(--ink);color:#fff;border:1px solid #fff;border-top:3px solid #fff;padding:16px 18px}
+.snd-note p{font-size:14.5px;line-height:1.55;margin-bottom:12px}
+.snd-note div{display:flex;flex-wrap:wrap;gap:8px}
+.snd-note button{font:700 14px var(--sans);padding:10px 16px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.snd-note button:first-child{background:#fff;color:var(--ink)}
+.snd-note button:hover{box-shadow:inset 0 -4px 0 var(--g)}
+.snd-note :focus-visible{outline-color:#fff}
+@media (min-width:701px){.tools .snd{margin-right:6px}}
+@media (max-width:700px){
+  .site-h>.snd{justify-content:flex-end;padding:0 var(--pad) 8px}
+  .snd input{width:140px}
+  .hero{min-height:calc(100svh - 100px)}
+}
+/* on wide screens the notice sits in the open space beside the buttons, clear of the name and numbers */
+@media (min-width:1100px){.snd-note{left:auto;bottom:auto;right:var(--pad);top:calc(80px + 28vh);width:430px;padding:14px 18px}.snd-note p{margin-bottom:10px}}
+
+/* =====================================================================
+   The building, from the foundation up: skills, Udaghosh floors, Digii floors, and a crane
+   ===================================================================== */
+.bld{grid-template-columns:minmax(300px,480px) minmax(0,1fr)}
+.tower{padding:0 84px 0 0}
+.phase{display:block;padding:7px 20px;background:var(--soft);border-bottom:2px solid var(--ink);color:var(--mute);font:500 11.5px/1.3 var(--mono)}
+.fl-m.small{font-size:clamp(20px,2.3vw,27px);letter-spacing:-.035em;line-height:1}
+.floor.on .phase{color:inherit}
+
+/* the foundation: a slab of skill blocks, then the ground */
+.foundation{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border:2px solid var(--ink);border-top:4px solid var(--ink);margin-top:-2px;padding:16px 18px 18px;background:var(--paper);color:var(--ink);transition:background-color .25s,color .25s}
+.foundation:hover{background:#efefef}
+.foundation.on{background:var(--ink);color:#fff}
+.foundation:focus-visible{outline:3px solid var(--ink);outline-offset:-8px}
+.foundation.on:focus-visible{outline-color:#fff}
+.fd-t b{display:block;font-size:var(--t-l);font-weight:900;font-stretch:118%;letter-spacing:-.03em;line-height:1.1}
+.fd-t small{display:block;margin-top:3px;font:500 12px/1.4 var(--mono);opacity:.75}
+.fd-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fd-b i{font-style:normal;border:1.5px solid currentColor;padding:6px 9px;font:600 12px/1.2 var(--mono)}
+.ground{display:block;height:18px;padding:0;border:0;border-top:3px solid var(--ink);background:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 8px)}
+.bld-replay{margin-top:var(--s2);font:600 12px/1 var(--mono);padding:9px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.bld-replay:hover:not(:disabled){background:var(--ink);color:#fff}
+.bld-replay:disabled{opacity:.4;cursor:default}
+
+/* the crane, drawn as line art; its hook only shows while it works */
+.crane{position:absolute;inset:0;pointer-events:none}
+.cr-mast{position:absolute;right:16px;top:6px;bottom:16px;width:16px;border:0 solid var(--ink);border-left-width:2px;border-right-width:2px;background:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 8px)}
+.cr-jib{position:absolute;right:20px;top:6px;width:calc(50% + 22px);height:10px;border:2px solid var(--ink);background:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 7px)}
+.cr-cw{position:absolute;right:6px;top:6px;width:22px;height:18px;background:var(--ink)}
+.cr-cable,.cr-hook{position:absolute;opacity:0}
+.cr-cable{top:11px;left:50%;width:2px;height:100px;background:var(--ink);transform-origin:0 0;transform:scaleY(.1)}
+.cr-hook{top:0;left:50%;width:18px;height:14px;margin-left:-9px;border:2px solid var(--ink);border-top:0}
+.crane-on .roof .mast{opacity:.18}
+.floor.on+.phase{background:var(--soft)}
+@media (max-width:860px){
+  .crane,.bld-replay{display:none}
+  .tower{padding-right:26px}
+}
